@@ -70,9 +70,9 @@ node scripts/check-api.mjs http://localhost:4100 1.0.0 staging
 
 ## Результат роботи — заповнює студент
 
-- Команда локального запуску:
-- Параметри середовища:
-- Посилання на репозиторій:
-- Спосіб розгортання та URL або причина локального варіанта:
-- Результат перевірки версії 1.1.0 та її коміту:
-- Ресурси, які зупинено або видалено:
+- Команда локального запуску: `npm run dev` (`node --env-file=.env src/server.js`); для хмарного запуску використовується `npm start` (`node src/server.js`).
+- Параметри середовища: `PORT` (`4100` локально; на Render надається платформою), `NODE_ENV=production`, `APP_ENV` (`staging` локально / `production` на Render), `APP_MESSAGE` (`Практична 11 — Коник В.С., ІТ-31/1`). Файл `.env` до Git не додається.
+- Посилання на репозиторій: https://github.com/VladKonyk/node-deployment-lab11
+- Спосіб розгортання та URL або причина локального варіанта: хмарний Render Web Service (Instance Type: `Free`, проєкт `node-deployment-lab11`, гілка `main`, `Health Check Path: /ready`, `Auto-Deploy: After CI Checks Pass`), URL: https://node-deployment-lab11-fx94.onrender.com (на тарифі Free інстанс засинає за неактивності, тому перший запит може тривати ~50 с; перевірка виконується через `/health`, `/ready` та `/api/v1/info`).
+- Результат перевірки версії 1.1.0 та її коміту: `node scripts/check-api.mjs https://node-deployment-lab11-fx94.onrender.com 1.1.0 production` — `API checks passed`; `/api/v1/info` повернув `version: "1.1.0"`, `environment: "production"`, `revision: "4cda1dbe51b1780309d09c165c4d6a017253ac62"` (коміт `4cda1db`, `"Publish API version 1.1.0"`).
+- Ресурси, які зупинено або видалено: локальний сервер зупинено через `Ctrl+C`; безкоштовний сервіс Render Free залишено для перевірки викладачем без підключення платіжних даних.
